@@ -1,136 +1,114 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { activities } from '../data/activities';
 
-const activities = [
-    {
-        id: 1,
-        month: "FEB",
-        date: "15",
-        title: "Robotics Workshop",
-        category: "Workshop",
-        location: "Lab ITK",
-        rotation: "md:-rotate-3",
-        position: "md:left-0 md:top-10",
-        zIndex: 10
-    },
-    {
-        id: 2,
-        month: "MAR",
-        date: "10",
-        title: "KRI Selection",
-        category: "Competition",
-        location: "Auditorium",
-        rotation: "md:rotate-2",
-        position: "md:left-[35%] md:top-20",
-        zIndex: 20
-    },
-    {
-        id: 3,
-        month: "APR",
-        date: "05",
-        title: "Tech Expo",
-        category: "Exhibition",
-        location: "Campus Center",
-        rotation: "md:-rotate-1",
-        position: "md:right-0 md:top-0",
-        zIndex: 10
-    }
-];
+const featuredActivities = activities.slice(0, 3);
 
 const ActivitiesHome = () => {
-    // We use a state to track which card is hovered to bring it to front
-    const [hoveredId, setHoveredId] = useState(null);
-
     return (
-        <section className="py-24 md:py-40 px-4 md:px-16 bg-[#020403] relative border-t border-white/5 overflow-hidden">
-            {/* Background Texture */}
-            {/* Background Texture - REMOVED for performance (already global) */}
-            {/* <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 mix-blend-overlay pointer-events-none" /> */}
-
+        <section
+            id="activities"
+            className="py-20 md:py-32 px-6 md:px-16 bg-[#020403] relative border-t border-white/5 overflow-hidden"
+        >
             <div className="max-w-7xl mx-auto relative z-10">
-                {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 md:mb-32 pointer-events-none">
-                    <div className="relative z-10 pointer-events-auto">
-                        <span className="text-[#FFCC00] text-xs font-bold uppercase tracking-[0.3em] mb-4 block">
-                            Agenda
+                {/* Header */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+                    <div>
+                        <span className="text-[#FFCC00] text-xs font-mono font-bold uppercase tracking-[0.25em] mb-4 block">
+                            Kabinet Evolutix · Log &amp; Agenda
                         </span>
-                        <h2 className="text-5xl md:text-8xl font-bold text-white leading-none">
-                            UPCOMING
+                        <h2 className="text-4xl md:text-6xl font-rajdhani font-bold text-white leading-none tracking-tight">
+                            RECENT <span className="text-[#FFCC00]">ACTIVITIES</span>
                         </h2>
                     </div>
+
+                    <Link
+                        to="/activities"
+                        className="group inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-white hover:text-[#FFCC00] transition-colors w-fit"
+                    >
+                        <span>View All Activities ({activities.length})</span>
+                        <span className="w-8 h-8 rounded-full border border-white/20 group-hover:border-[#FFCC00] group-hover:bg-[#FFCC00] group-hover:text-black flex items-center justify-center transition-all duration-300">
+                            →
+                        </span>
+                    </Link>
                 </div>
 
-                {/* Scattered Layout Area */}
-                <div className="relative md:h-[500px] flex flex-col md:block gap-8 md:gap-0">
-                    {activities.map((act) => {
-                        const isHovered = hoveredId === act.id;
+                {/* 3 Featured Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {featuredActivities.map((act, index) => {
+                        const cover = act.photos?.[0]?.src;
 
                         return (
                             <motion.div
                                 key={act.id}
-                                className={`
-                                    relative md:absolute w-full md:w-[400px] 
-                                    transition-all duration-500 ease-out
-                                    ${act.position}
-                                    ${isHovered ? 'z-50 md:scale-105 md:!rotate-0 shadow-2xl' : `z-${act.zIndex} ${act.rotation}`}
-                                `}
-                                onMouseEnter={() => setHoveredId(act.id)}
-                                onMouseLeave={() => setHoveredId(null)}
-                                initial={{ opacity: 0, y: 100, rotate: 0 }}
-                                whileInView={{
-                                    opacity: 1,
-                                    y: 0,
-                                    rotate: window.innerWidth >= 768 ? (act.id === 1 ? -3 : act.id === 2 ? 2 : -1) : 0
-                                }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: act.id * 0.1 }}
+                                initial={{ opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{ duration: 0.55, delay: index * 0.08 }}
                             >
-                                <Link to="/activities" className="block group">
-                                    <div className="bg-[#0A0A0A] border border-white/10 p-8 md:p-10 relative overflow-hidden h-full md:h-[320px] flex flex-col justify-between transition-colors duration-300 hover:bg-[#0F0F0F] hover:border-[#FFCC00]/50">
-
-                                        {/* Top Tape decoration (visual only) */}
-                                        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-8 bg-white/5 rotate-1 border border-white/5 opacity-50" />
-
-                                        {/* Content */}
-                                        <div className="flex justify-between items-start">
-                                            <div>
-                                                <span className="text-[#FFCC00] font-bold text-sm tracking-widest uppercase block mb-1">
-                                                    {act.month}
+                                <Link
+                                    to="/activities"
+                                    className="group flex flex-col h-full bg-[#070907] border border-white/10 hover:border-[#FFCC00]/60 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                                >
+                                    {/* Media or Clean Editorial Top Block */}
+                                    {cover ? (
+                                        <div className="aspect-[16/10] w-full bg-[#0B0D0B] overflow-hidden border-b border-white/10 relative">
+                                            <img
+                                                src={cover}
+                                                alt={act.title}
+                                                loading="lazy"
+                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            />
+                                            <span className="absolute top-3 left-3 bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-white backdrop-blur-sm">
+                                                {act.photos.length} Photos
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#0F120F] via-[#0A0C0A] to-[#050705] border-b border-white/10 p-6 flex flex-col justify-between relative overflow-hidden">
+                                            <div className="flex items-center justify-between">
+                                                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFCC00]/80">
+                                                    {act.division}
                                                 </span>
-                                                <div className="text-white text-6xl md:text-7xl font-bold font-rajdhani leading-none">
-                                                    {act.date}
-                                                </div>
+                                                <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 border border-white/10 px-2 py-0.5">
+                                                    {act.pendingPhotos ? 'Photos Soon' : 'IG Recap'}
+                                                </span>
                                             </div>
-                                            <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/50 group-hover:bg-[#FFCC00] group-hover:text-black group-hover:border-[#FFCC00] transition-all duration-300 transform group-hover:-rotate-45">
-                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                            <div>
+                                                <p className="text-3xl font-rajdhani font-bold text-white/15 uppercase tracking-wider leading-none select-none">
+                                                    {act.category}
+                                                </p>
                                             </div>
                                         </div>
+                                    )}
 
-                                        <div className="mt-8 border-t border-white/10 pt-6">
-                                            <span className="inline-block px-2 py-0.5 mb-3 text-[10px] uppercase tracking-widest text-[#88998C] border border-white/10 rounded group-hover:text-white transition-colors">
-                                                {act.category}
-                                            </span>
-                                            <h3 className="text-2xl font-bold text-white group-hover:text-[#FFCC00] transition-colors leading-tight">
+                                    {/* Content */}
+                                    <div className="p-6 flex flex-col flex-grow justify-between">
+                                        <div>
+                                            <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-widest mb-3">
+                                                <span className="text-[#FFCC00]">{act.date}</span>
+                                                <span className="text-white/20">•</span>
+                                                <span className="text-[#88998C]">{act.category}</span>
+                                            </div>
+                                            <h3 className="text-xl font-rajdhani font-bold text-white group-hover:text-[#FFCC00] transition-colors leading-snug mb-3">
                                                 {act.title}
                                             </h3>
-                                            <p className="text-[#88998C] text-sm mt-2 flex items-center gap-2">
-                                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                                                {act.location}
+                                            <p className="text-[#88998C] text-sm leading-relaxed line-clamp-3">
+                                                {act.description}
                                             </p>
+                                        </div>
+
+                                        <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60">
+                                            <span className="truncate pr-2">{act.location}</span>
+                                            <span className="text-[#FFCC00] group-hover:translate-x-1 transition-transform flex-shrink-0">
+                                                →
+                                            </span>
                                         </div>
                                     </div>
                                 </Link>
                             </motion.div>
                         );
                     })}
-                </div>
-
-                {/* Mobile View All */}
-                <div className="mt-16 md:hidden flex justify-center">
-                    <Link to="/activities" className="text-sm font-bold text-white uppercase tracking-widest underline decoration-[#FFCC00] underline-offset-4">
-                        View Full Schedule
-                    </Link>
                 </div>
             </div>
         </section>

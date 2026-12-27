@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import ketuaImg from '../assets/image/board/ketua.webp';
-import wakilImg from '../assets/image/board/wakil.webp';
-import sekretarisImg from '../assets/image/board/sekretaris.webp';
-import bendaharaImg from '../assets/image/board/bendahara.webp';
 import aboutIMG from '../assets/image/about/about.webp';
+import { depts } from '../data/departments';
+
+const mainboardSlides = (depts.find((d) => d.id === '01')?.slides ?? []).filter((s) =>
+    ['Chairman', 'Vice Chairman', 'Secretary', 'Treasurer'].includes(s.label)
+);
 
 const AboutPage = () => {
     return (
@@ -92,78 +93,40 @@ const AboutPage = () => {
                     </div>
                 </div>
 
-                {/* Organizational Structure Placeholder */}
+                {/* Leadership Section — Mainboard Kabinet Evolutix */}
                 <div className="mb-32 text-center">
-                    <h2 className="text-3xl font-bold text-white mb-8 uppercase tracking-wider">
+                    <span className="text-[#FFCC00] text-xs font-mono font-bold uppercase tracking-[0.2em] mb-3 block">
+                        Kabinet Evolutix · Mainboard
+                    </span>
+                    <h2 className="text-3xl font-bold text-white mb-4 uppercase tracking-wider">
                         Leadership
                     </h2>
-                    <div className="inline-block p-8 border border-[#FFCC00]/30 rounded-lg bg-[#FFCC00]/5 max-w-2xl">
-                        <p className="text-[#88998C] italic">
-                            "Our organizational structure is designed for efficiency and innovation."
-                        </p>
-                        <div className="mt-6 grid grid-cols-4 gap-4 text-sm">
-                            <div className="flex flex-col items-center">
-                                <div className="w-24 h-24 bg-[#222] rounded-full mb-3 overflow-hidden border-2 border-[#FFCC00]/30">
+                    <p className="text-[#88998C] italic max-w-xl mx-auto mb-10">
+                        "Our organizational structure is designed for efficiency and innovation."
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto">
+                        {mainboardSlides.map((slide) => (
+                            <Link
+                                to="/department/01"
+                                key={slide.label}
+                                className="group block text-left"
+                            >
+                                <div className="aspect-[4/5] bg-[#0B0D0B] border border-white/10 group-hover:border-[#FFCC00]/60 overflow-hidden mb-3 transition-all duration-300 group-hover:-translate-y-1">
                                     <img
-                                        src={ketuaImg}
-                                        alt="Ketua"
-                                        className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none';
-                                            e.target.nextElementSibling.style.display = 'flex';
-                                        }}
+                                        src={slide.image}
+                                        alt={`${slide.label} — ${slide.names?.[0] ?? ''}`}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                     />
-                                    <div className="w-full h-full hidden items-center justify-center text-[#FFCC00] font-bold text-2xl">K</div>
                                 </div>
-                                <span className="text-white font-bold">Ketua</span>
-                            </div>
-                            <div className="flex flex-col items-center">
-                                <div className="w-24 h-24 bg-[#222] rounded-full mb-3 overflow-hidden border-2 border-[#FFCC00]/30">
-                                    <img
-                                        src={wakilImg}
-                                        alt="Wakil Ketua"
-                                        className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none';
-                                            e.target.nextElementSibling.style.display = 'flex';
-                                        }}
-                                    />
-                                    <div className="w-full h-full hidden items-center justify-center text-[#FFCC00] font-bold text-2xl">W</div>
-                                </div>
-                                <span className="text-white font-bold">Wakil</span>
-                            </div>
-                            <div className="flex flex-col items-center">
-                                <div className="w-24 h-24 bg-[#222] rounded-full mb-3 overflow-hidden border-2 border-[#FFCC00]/30">
-                                    <img
-                                        src={sekretarisImg}
-                                        alt="Sekretaris"
-                                        className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none';
-                                            e.target.nextElementSibling.style.display = 'flex';
-                                        }}
-                                    />
-                                    <div className="w-full h-full hidden items-center justify-center text-[#FFCC00] font-bold text-2xl">S</div>
-                                </div>
-                                <span className="text-white font-bold">Sekretaris</span>
-                            </div>
-                            <div className="flex flex-col items-center">
-                                <div className="w-24 h-24 bg-[#222] rounded-full mb-3 overflow-hidden border-2 border-[#FFCC00]/30">
-                                    <img
-                                        src={bendaharaImg}
-                                        alt="Bendahara"
-                                        className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none';
-                                            e.target.nextElementSibling.style.display = 'flex';
-                                        }}
-                                    />
-                                    <div className="w-full h-full hidden items-center justify-center text-[#FFCC00] font-bold text-2xl">B</div>
-                                </div>
-                                <span className="text-white font-bold">Bendahara</span>
-                            </div>
-
-                        </div>
+                                <p className="text-[11px] font-mono uppercase tracking-widest text-[#FFCC00]">
+                                    {slide.label}
+                                </p>
+                                <p className="text-white text-sm font-semibold truncate">
+                                    {slide.names?.[0]}
+                                </p>
+                            </Link>
+                        ))}
                     </div>
                 </div>
 
