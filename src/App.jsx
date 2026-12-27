@@ -69,7 +69,7 @@ function App() {
                                 <main className="relative z-10">
                                     <Hero />
                                     <AboutNew />
-                                    {/* <ActivitiesHome /> */}
+                                    <ActivitiesHome />
                                     <DepartmentsNew />
                                 </main>
                             } />
