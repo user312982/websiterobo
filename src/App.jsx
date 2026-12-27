@@ -19,6 +19,7 @@ const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const DepartmentsPage = lazy(() => import('./pages/DepartmentsPage'));
 const DepartmentDetail = lazy(() => import('./pages/DepartmentDetail'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ActivitiesPage = lazy(() => import('./pages/ActivitiesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function App() {
@@ -76,7 +77,7 @@ function App() {
                             <Route path="/departments" element={<DepartmentsPage />} />
                             <Route path="/department/:id" element={<DepartmentDetail />} />
                             <Route path="/about" element={<AboutPage />} />
-                            <Route path="/activities" element={<NotFoundPage />} />
+                            <Route path="/activities" element={<ActivitiesPage />} />
                             <Route path="*" element={<NotFoundPage />} />
                         </Routes>
                     </Suspense>
