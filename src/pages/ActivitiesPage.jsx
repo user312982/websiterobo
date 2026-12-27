@@ -54,11 +54,6 @@ const ActivitiesPage = () => {
         };
     }, [lightbox, closeLightbox, nextPhoto, prevPhoto]);
 
-    const categoryCount = (cat) =>
-        cat === 'All'
-            ? activities.length
-            : activities.filter((a) => a.category === cat).length;
-
     return (
         <div className="min-h-screen bg-[#020403] pt-28 md:pt-32 selection:bg-[#FFCC00] selection:text-black">
             <div className="max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-0 border-t border-white/10">
@@ -98,7 +93,7 @@ const ActivitiesPage = () => {
                                             : 'bg-transparent text-white/70 border-white/15 hover:border-[#FFCC00]/60 hover:text-white'
                                     }`}
                                 >
-                                    {cat} ({categoryCount(cat)})
+                                    {cat}
                                 </button>
                             );
                         })}
@@ -280,13 +275,6 @@ const ActivitiesPage = () => {
                                                 }`}
                                             >
                                                 <span>{cat}</span>
-                                                <span
-                                                    className={`text-xs font-mono ${
-                                                        isActive ? 'text-black/70' : 'text-white/40'
-                                                    }`}
-                                                >
-                                                    {categoryCount(cat)}
-                                                </span>
                                             </button>
                                         </li>
                                     );
