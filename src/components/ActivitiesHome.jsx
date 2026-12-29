@@ -27,7 +27,7 @@ const ActivitiesHome = () => {
                         to="/activities"
                         className="group inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-white hover:text-[#FFCC00] transition-colors w-fit"
                     >
-                        <span>View All Activities ({activities.length})</span>
+                        <span>View All Activities</span>
                         <span className="w-8 h-8 rounded-full border border-white/20 group-hover:border-[#FFCC00] group-hover:bg-[#FFCC00] group-hover:text-black flex items-center justify-center transition-all duration-300">
                             →
                         </span>
@@ -60,9 +60,6 @@ const ActivitiesHome = () => {
                                                 loading="lazy"
                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
-                                            <span className="absolute top-3 left-3 bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-white backdrop-blur-sm">
-                                                {act.photos.length} Photos
-                                            </span>
                                         </div>
                                     ) : (
                                         <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#0F120F] via-[#0A0C0A] to-[#050705] border-b border-white/10 p-6 flex flex-col justify-between relative overflow-hidden">

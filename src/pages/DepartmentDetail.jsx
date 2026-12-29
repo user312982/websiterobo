@@ -182,10 +182,6 @@ const DepartmentDetail = () => {
                   <strong className="text-white">{dept.stats.members}</strong> Members
                 </span>
                 <span className="text-white/20">•</span>
-                <span className="text-white/70">
-                  <strong className="text-white">{slides.length}</strong> Slides
-                </span>
-                <span className="text-white/20">•</span>
                 <button
                   onClick={() => setShowRoster((prev) => !prev)}
                   className="text-[#FFCC00] hover:underline uppercase tracking-widest cursor-pointer"
@@ -271,7 +267,7 @@ const DepartmentDetail = () => {
                   <div className="relative w-[78vw] max-w-[360px] sm:w-[320px] md:w-[350px] lg:w-[390px] xl:w-[410px] aspect-[4/5] bg-[#0B0D0B] border border-white/10 group-hover:border-[#FFCC00]/70 overflow-hidden shadow-2xl transition-all duration-300 group-hover:-translate-y-1">
                     <img
                       src={slide.image}
-                      alt={`${dept.name} — ${slide.label}${slide.names?.length ? `: ${slide.names.join(", ")}` : ""}`}
+                      alt={`${dept.name}: ${slide.label}${slide.names?.length ? `, ${slide.names.join(", ")}` : ""}`}
                       loading={index < 2 ? "eager" : "lazy"}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
@@ -423,7 +419,7 @@ const DepartmentDetail = () => {
             >
               <img
                 src={activeSlide.image}
-                alt={`${dept.name} — ${activeSlide.label}`}
+                alt={`${dept.name}: ${activeSlide.label}`}
                 className="max-h-[78vh] w-auto max-w-[90vw] object-contain border border-white/10 shadow-2xl"
               />
               <div className="mt-4 text-center max-w-xl px-4">

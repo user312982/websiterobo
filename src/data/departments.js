@@ -102,7 +102,7 @@ export const depts = [
         id: '02',
         name: 'Mechatronica',
         cabinet: 'Kabinet Evolutix',
-        desc: 'Designing, building, and integrating mechanical structures and electrical systems—from motors and sensors to actuators and hardware testing.',
+        desc: 'Designing, building, and integrating mechanical structures and electrical systems, from motors and sensors to actuators and hardware testing.',
         icon: mechaIcon,
         themeColor: '#9F1239', // Deep Crimson
         accentColor: '#FECDD3',
@@ -114,7 +114,7 @@ export const depts = [
                 label: 'Mechatronica',
                 tag: 'Cover',
                 image: mechaCover,
-                names: ['Kabinet Evolutix — Mechatronica Division'],
+                names: ['Kabinet Evolutix, Mechatronica Division'],
             },
             {
                 label: 'Head of Department',
@@ -168,7 +168,7 @@ export const depts = [
         id: '03',
         name: 'Programming',
         cabinet: 'Kabinet Evolutix',
-        desc: 'Developing robotics software and control systems—covering logic, sensors, and hardware integration for intelligent, autonomous machines.',
+        desc: 'Developing robotics software and control systems covering logic, sensors, and hardware integration for intelligent, autonomous machines.',
         icon: progIcon,
         themeColor: '#1E3A8A', // Deep Navy
         accentColor: '#BFDBFE',
@@ -180,7 +180,7 @@ export const depts = [
                 label: 'Programming',
                 tag: 'Cover',
                 image: progCover,
-                names: ['Kabinet Evolutix — Programming Division'],
+                names: ['Kabinet Evolutix, Programming Division'],
             },
             {
                 label: 'Head of Department',
@@ -235,7 +235,7 @@ export const depts = [
         id: '04',
         name: 'Creative Branding',
         cabinet: 'Kabinet Evolutix',
-        desc: 'Shaping visual identity and creative publications—producing engaging content, managing social media, and showcasing robotics innovations.',
+        desc: 'Shaping visual identity and creative publications by producing engaging content, managing social media, and showcasing robotics innovations.',
         icon: cbIcon,
         themeColor: '#581C87', // Deep Violet
         accentColor: '#E9D5FF',
@@ -247,7 +247,7 @@ export const depts = [
                 label: 'Creative Branding',
                 tag: 'Cover',
                 image: cbCover,
-                names: ['Kabinet Evolutix — Creative Branding Division'],
+                names: ['Kabinet Evolutix, Creative Branding Division'],
             },
             {
                 label: 'Head of Department',
@@ -294,7 +294,7 @@ export const depts = [
         id: '05',
         name: 'Partnership & Development',
         cabinet: 'Kabinet Evolutix',
-        desc: 'Managing external collaborations and internal growth—building strategic partnerships while fostering a cohesive and sustainable team environment.',
+        desc: 'Managing external collaborations and internal growth by building strategic partnerships while fostering a cohesive and sustainable team environment.',
         icon: pndIcon,
         themeColor: '#064E3B', // Deep Forest Green
         accentColor: '#A7F3D0',
@@ -306,7 +306,7 @@ export const depts = [
                 label: 'Partnership & Development',
                 tag: 'Cover',
                 image: pndCover,
-                names: ['Kabinet Evolutix — Partnership & Development Division'],
+                names: ['Kabinet Evolutix, Partnership & Development Division'],
             },
             {
                 label: 'Head of Department',
