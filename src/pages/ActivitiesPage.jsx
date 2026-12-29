@@ -150,7 +150,7 @@ const ActivitiesPage = () => {
                                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-[1.03]"
                                                             />
                                                             <div className="absolute top-3 left-3 bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-white backdrop-blur-sm">
-                                                                {act.photos.length} Photos · Click to Zoom
+                                                                Click to Zoom
                                                             </div>
                                                         </button>
 

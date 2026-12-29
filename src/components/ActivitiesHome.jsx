@@ -60,9 +60,6 @@ const ActivitiesHome = () => {
                                                 loading="lazy"
                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
-                                            <span className="absolute top-3 left-3 bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-white backdrop-blur-sm">
-                                                {act.photos.length} Photos
-                                            </span>
                                         </div>
                                     ) : (
                                         <div className="aspect-[16/10] w-full bg-gradient-to-br from-[#0F120F] via-[#0A0C0A] to-[#050705] border-b border-white/10 p-6 flex flex-col justify-between relative overflow-hidden">
