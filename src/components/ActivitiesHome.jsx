@@ -27,7 +27,7 @@ const ActivitiesHome = () => {
                         to="/activities"
                         className="group inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-white hover:text-[#FFCC00] transition-colors w-fit"
                     >
-                        <span>View All Activities ({activities.length})</span>
+                        <span>View All Activities</span>
                         <span className="w-8 h-8 rounded-full border border-white/20 group-hover:border-[#FFCC00] group-hover:bg-[#FFCC00] group-hover:text-black flex items-center justify-center transition-all duration-300">
                             →
                         </span>

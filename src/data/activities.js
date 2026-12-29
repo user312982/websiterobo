@@ -45,7 +45,7 @@ export const activities = [
     },
     {
         id: 'pkrm-2026',
-        title: 'Pelatihan Ketat Robotik Mengoding (PKRM)',
+        title: 'Pelatihan Ketat Robotik Mengoding',
         date: 'Oct 17, 2026',
         location: 'Labter 1, Lab Komputer A',
         category: 'Workshop',
