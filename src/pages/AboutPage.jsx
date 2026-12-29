@@ -114,7 +114,7 @@ const AboutPage = () => {
                                 <div className="aspect-[4/5] bg-[#0B0D0B] border border-white/10 group-hover:border-[#FFCC00]/60 overflow-hidden mb-3 transition-all duration-300 group-hover:-translate-y-1">
                                     <img
                                         src={slide.image}
-                                        alt={`${slide.label} — ${slide.names?.[0] ?? ''}`}
+                                        alt={`${slide.label}: ${slide.names?.[0] ?? ''}`}
                                         loading="lazy"
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                     />
