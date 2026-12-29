@@ -182,10 +182,6 @@ const DepartmentDetail = () => {
                   <strong className="text-white">{dept.stats.members}</strong> Members
                 </span>
                 <span className="text-white/20">•</span>
-                <span className="text-white/70">
-                  <strong className="text-white">{slides.length}</strong> Slides
-                </span>
-                <span className="text-white/20">•</span>
                 <button
                   onClick={() => setShowRoster((prev) => !prev)}
                   className="text-[#FFCC00] hover:underline uppercase tracking-widest cursor-pointer"
