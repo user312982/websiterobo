@@ -149,9 +149,6 @@ const ActivitiesPage = () => {
                                                                 loading={index === 0 ? 'eager' : 'lazy'}
                                                                 className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-[1.03]"
                                                             />
-                                                            <div className="absolute top-3 left-3 bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest text-white backdrop-blur-sm">
-                                                                {act.photos.length} Photos · Click to Zoom
-                                                            </div>
                                                         </button>
 
                                                         {/* Secondary Thumbnails */}
@@ -254,7 +251,7 @@ const ActivitiesPage = () => {
                                 About This Log
                             </h3>
                             <p className="text-[#88998C] text-sm leading-relaxed mb-10">
-                                A curated record of workshops, gatherings, recruitment drives, and achievements by UKM Robotik ITK — Kabinet Evolutix.
+                                A curated record of workshops, gatherings, recruitment drives, and achievements by UKM Robotik ITK, Kabinet Evolutix.
                             </p>
 
                             <h3 className="text-white font-mono text-xs font-bold uppercase tracking-[0.2em] mb-5 border-b border-white/10 pb-3">
